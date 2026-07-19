@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Cafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Add New Cafe</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Flash Messages -->
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                            {% if messages %}
+                                {% for category, message in messages %}
+                                    <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show" role="alert">
+                                        {{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        {% endwith %}
+
+                        <form method="POST" action="{{ url_for('add_shop') }}">
+                            <!-- Name -->
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Cafe Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="mb-3">
+                                <label for="location" class="form-label">Location *</label>
+                                <input type="text" class="form-control" id="location" name="location" required>
+                            </div>
+
+                            <!-- Map URL -->
+                            <div class="mb-3">
+                                <label for="map_url" class="form-label">Google Maps URL</label>
+                                <input type="url" class="form-control" id="map_url" name="map_url" placeholder="https://maps.google.com/...">
+                            </div>
+
+                            <!-- Image URL -->
+                            <div class="mb-3">
+                                <label for="img_url" class="form-label">Image URL</label>
+                                <input type="url" class="form-control" id="img_url" name="img_url" placeholder="https://example.com/image.jpg">
+                            </div>
+
+                            <!-- Seats -->
+                            <div class="mb-3">
+                                <label for="seats" class="form-label">Seats</label>
+                                <input type="text" class="form-control" id="seats" name="seats" placeholder="e.g., 20-30">
+                            </div>
+
+                            <!-- Coffee Price -->
+                            <div class="mb-3">
+                                <label for="coffee_price" class="form-label">Coffee Price</label>
+                                <input type="text" class="form-control" id="coffee_price" name="coffee_price" placeholder="e.g., $5.00">
+                            </div>
+
+                            <!-- Amenities -->
+                            <div class="mb-3">
+                                <label class="form-label">Amenities</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="has_toilet" name="has_toilet" value="true">
+                                    <label class="form-check-label" for="has_toilet">Has Toilet</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="has_wifi" name="has_wifi" value="true">
+                                    <label class="form-check-label" for="has_wifi">Has WiFi</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="has_sockets" name="has_sockets" value="true">
+                                    <label class="form-check-label" for="has_sockets">Has Sockets</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="can_take_calls" name="can_take_calls" value="true">
+                                    <label class="form-check-label" for="can_take_calls">Can Take Calls</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Add Cafe</button>
+                            <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

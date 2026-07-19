@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop Directory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2C3E50;
+            --secondary-color: #E67E22;
+            --accent-color: #3498DB;
+            --bg-light: #F8F9FA;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a252f 100%);
+            color: white;
+            padding: 3rem 0 2rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid var(--secondary-color);
+        }
+
+        .header-section h1 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-section .lead {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .stats-badge {
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+        }
+
+        .stats-badge i {
+            color: var(--secondary-color);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 0;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            background: var(--bg-light);
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .table-header h5 {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .table-responsive {
+            padding: 0 1rem 1rem 1rem;
+        }
+
+        .table {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .table thead th {
+            background: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #dee2e6;
+            padding: 1rem 0.75rem;
+        }
+
+        .table tbody td {
+            padding: 0.9rem 0.75rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+            transition: background-color 0.2s;
+        }
+
+        .shop-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .shop-name a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .shop-name a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        .location-badge {
+            background: #e9ecef;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #495057;
+            white-space: nowrap;
+        }
+
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .feature-badge.yes {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feature-badge.no {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .shop-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #f1f3f5;
+        }
+
+        .shop-image-placeholder {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #adb5bd;
+            font-size: 1.5rem;
+        }
+
+        .action-buttons .btn {
+            padding: 0.2rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .footer-section {
+            background: white;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .flash-messages {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #6c757d;
+        }
+
+        .no-data i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #dee2e6;
+        }
+
+        .price-badge {
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1rem;
+        }
+
+        .capacity-badge {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 1rem;
+            }
+            
+            .table {
+                font-size: 0.8rem;
+            }
+            
+            .shop-image, .shop-image-placeholder {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .feature-badge {
+                font-size: 0.5rem;
+                padding: 0.1rem 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Flash Messages -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="header-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1><i class="fas fa-mug-hot me-2" style="color: #E67E22;"></i>Coffee Shop Directory</h1>
+                    <p class="lead mb-0">Discover the best coffee spots across London</p>
+                </div>
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="{{ url_for('add_shop') }}" class="btn btn-warning btn-sm me-2">
+                        <i class="fas fa-plus"></i> Add Shop
+                    </a>
+                    <span class="stats-badge">
+                        <i class="fas fa-store"></i> {{ stats.total }} Shops
+                    </span>
+                    <span class="stats-badge">
+                        <i class="fas fa-map-marker-alt"></i> {{ stats.areas }} Areas
+                    </span>
+                    <span class="stats-badge">
+                        <i class="fas fa-pound-sign"></i> £{{ "%.2f"|format(stats.avg_price) }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="table-container">
+            <div class="table-header">
+                <div class="row align-items-center">
+                    <div class="col-md-12">
+                        <h5><i class="fas fa-list me-2" style="color: var(--secondary-color);"></i>All Locations</h5>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                {% if shops %}
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">#</th>
+                            <th style="width: 20%;">Cafe Name</th>
+                            <th style="width: 12%;">Location</th>
+                            <th style="width: 12%;">Seats</th>
+                            <th style="width: 15%;">Features</th>
+                            <th style="width: 10%;">Price</th>
+                            <th style="width: 10%;">Image</th>
+                            <th style="width: 16%;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for shop in shops %}
+                        <tr>
+                            <td><span class="fw-bold text-muted">{{ loop.index }}</span></td>
+                            <td>
+                                <span class="shop-name">
+                                    {% if shop.map_url %}
+                                    <a href="{{ shop.map_url }}" target="_blank" title="View on Google Maps">
+                                        <i class="fas fa-external-link-alt me-1" style="font-size: 0.6rem; color: #6c757d;"></i>
+                                        {{ shop.name }}
+                                    </a>
+                                    {% else %}
+                                    {{ shop.name }}
+                                    {% endif %}
+                                </span>
+                            </td>
+                            <td><span class="location-badge"><i class="fas fa-map-pin me-1"></i>{{ shop.location }}</span></td>
+                            <td><span class="capacity-badge">{{ shop.seats }}</span></td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% if shop.has_wifi %}
+                                    <span class="feature-badge yes"><i class="fas fa-wifi"></i> WiFi</span>
+                                    {% endif %}
+                                    {% if shop.has_sockets %}
+                                    <span class="feature-badge yes"><i class="fas fa-plug"></i> Power</span>
+                                    {% endif %}
+                                    {% if shop.has_toilet %}
+                                    <span class="feature-badge yes"><i class="fas fa-restroom"></i> Toilet</span>
+                                    {% endif %}
+                                    {% if shop.can_take_calls %}
+                                    <span class="feature-badge yes"><i class="fas fa-phone"></i> Calls</span>
+                                    {% endif %}
+                                    {% if not shop.has_wifi and not shop.has_sockets and not shop.has_toilet and not shop.can_take_calls %}
+                                    <span class="text-muted small">No features</span>
+                                    {% endif %}
+                                </div>
+                            </td>
+                            <td><span class="price-badge">{{ shop.coffee_price }}</span></td>
+                            <td>
+                                {% if shop.img_url and shop.img_url.startswith('http') %}
+                                <img src="{{ shop.img_url }}" alt="{{ shop.name }}" class="shop-image" 
+                                     onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'shop-image-placeholder\'><i class=\'fas fa-image\'></i></div>'">
+                                {% else %}
+                                <div class="shop-image-placeholder"><i class="fas fa-image"></i></div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="action-buttons d-flex gap-1">
+                                    <a href="{{ url_for('edit_shop', cafe_id=shop.id) }}" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form method="POST" action="{{ url_for('delete_shop', cafe_id=shop.id) }}" 
+                                          onsubmit="return confirm('Are you sure you want to delete {{ shop.name }}?');" 
+                                          style="display: inline;">
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <div class="no-data">
+                    <i class="fas fa-coffee"></i>
+                    <h4>No cafes found</h4>
+                    <p class="text-muted">There are no cafes in the database yet. Click "Add Shop" to add one!</p>
+                    <a href="{{ url_for('add_shop') }}" class="btn btn-warning">
+                        <i class="fas fa-plus"></i> Add Your First Cafe
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-code me-1"></i> Coffee Shop Directory
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted small mb-0">
+                        <i class="fas fa-coffee me-1"></i> Find your perfect workspace coffee spot
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auto-dismiss flash messages after 5 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(function(alert) {
+                    const closeButton = alert.querySelector('.btn-close');
+                    if (closeButton) {
+                        closeButton.click();
+                    }
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
